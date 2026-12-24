@@ -1,2 +1,4 @@
 import AxiomFreeLean.Benchmarks
+import AxiomFreeLean.Principles
+import AxiomFreeLean.Repairs.ChoiceFrontier
 import AxiomFreeLean.Repairs.GroupHom

@@ -1,0 +1,169 @@
+Lean Mind Map report
+====================
+
+Tool: https://github.com/timbrigham/lean-mind-map at d067ae6, built for Lean 4.33.0.
+  The tool's main branch targets a newer Lean. For this run one settings field in Mine.lean was
+  written in the older form (two places). `lean-toolchain` and the format version in
+  `lake-manifest.json` also differ. The other files in `LeanMindMap/` and `separations/` are as
+  published.
+Target: this repository's pinned Lean 4.33.0 and mathlib db584cd6, on top of commit 7b13524.
+
+What was run: `#mindmap_price` on the ten statements in AxiomFreeLean/Principles.lean, on mathlib's
+own `lt_or_eq_of_le` (with and without that file), and on one control, equality of natural numbers
+being decidable, which is provable outright and must reach no principle.
+
+How to read it: "floor" lists principles the statement implies, "upper bounds" lists principles that
+imply it, and "exact" means that both directions were assembled and checked by Lean's kernel. The
+tool found these answers through the equivalences proved in AxiomFreeLean/Principles.lean.
+Without them it finds no path for `lt_or_eq_of_le` (last section). "None located" and "search null"
+mean that a bounded search found nothing. They are not proof that nothing exists. LEM is excluded
+middle and WLEM is weak excluded middle. The local folder of the separations files is shortened to
+`separations`.
+
+Summary lines
+-------------
+LtOrEqOfLe
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+EqOrNe
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+ByContra
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+NotForall
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+OrIffNotImpLeft
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+NotIffNot
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+EmptyOrNonempty
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+AndForallNe
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+Trich
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+NotAndOr
+summary: floor [WLEM, WLPO, LLPO, MP_or]; upper bounds [LEM, WLEM, AC_Bool]; exact [WLEM]; carrier within the base
+library lt_or_eq_of_le
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+ControlNat
+summary: floor none located; upper bounds none located; exact none located; carrier within the base
+
+Full output for lt_or_eq_of_le, mathlib's own statement
+-------------------------------------------------------
+mind map price of ∀ {α : Type u_1} [inst : PartialOrder α] {a b : α}, a ≤ b → a < b ∨ a = b
+proof axioms (the named proof, then outright proofs located):
+  lt_or_eq_of_le: [propext, Classical.choice, Quot.sound]
+floor (principles the statement implies):
+  LEM: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp
+  WLEM: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.wlem_of_lem
+  LPO: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.lpo_of_lem
+  WLPO: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.lpo_of_lem → LeanMindMap.wlpo_of_lpo
+  LLPO: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [Quot.sound,
+ propext]; composed term axioms [Quot.sound,
+ propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.lpo_of_lem → LeanMindMap.llpo_of_lpo
+  MP: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.mp_of_lem
+  MP_or: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [Quot.sound,
+ propext]; composed term axioms [Quot.sound,
+ propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp → LeanMindMap.mp_of_lem → LeanMindMap.mpOr_of_mp
+upper bounds (principles that imply the statement):
+  LEM: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [propext]; composed term axioms [propext]; chain: AxiomFreeLean.Principles.ltOrEqOfLe_iff.mpr
+  AC_Bool: kernel-checked (statement specialized at [u_1 := 0]); chain axioms [Quot.sound,
+ propext]; composed term axioms [Quot.sound,
+ propext]; chain: LeanMindMap.lem_of_choiceBool → AxiomFreeLean.Principles.ltOrEqOfLe_iff.mpr
+exact:
+  LEM: both chains and the assembled iff kernel-checked
+  note: LEM is exact for the statement specialized at [u_1 := 0]
+conditional floor (with side hypotheses):
+  BI_D by LeanMindMap.barInductionD_of_lem_of_dc given [LeanMindMap.DependentChoice]
+  AC_Bool by LeanMindMap.choiceBool_of_lem_of_uniqueChoiceBool given [LeanMindMap.UniqueChoiceBool]
+  FAN_D by LeanMindMap.fanD_of_lem_of_dc given [LeanMindMap.DependentChoice]
+  LPO by LeanMindMap.lpo_of_wlpo_of_mp given [LeanMindMap.MP]
+conditional upper bounds (with side hypotheses):
+  [LEM, AC!_Bool] by LeanMindMap.choiceBool_of_lem_of_uniqueChoiceBool given []
+instances (each answer holds for that instance only, never for the statement):
+  α := Prop: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := Prop)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := Bool: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := Bool)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := ℕ: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := ℕ)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := ℕ → Bool: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := ℕ → Bool)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := List Bool → Bool: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := List Bool → Bool)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := List ℕ → Bool: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := List ℕ → Bool)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := List ℕ → Prop: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := List ℕ → Prop)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := ℕ → ℕ: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := ℕ → ℕ)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := Bool → Prop: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := Bool → Prop)» [Classical.choice,
+  propext,
+  Quot.sound]]
+  α := (Bool → Prop) → Bool: floor []; upper bounds []; outright proofs [«lt_or_eq_of_le (instantiated α := (Bool → Prop) → Bool)» [Classical.choice,
+  propext,
+  Quot.sound]]
+separations (CITED, not kernel-checked):
+  11 cited entries (3 conditional) in separations; 31 unconditional non-implications between principles after closing under R1 (X → Y proved, X does not imply Z: Y does not imply Z) and R2 (X does not imply Z, W → Z proved: X does not imply W). Each conclusion rests on ONE cited entry, over that entry's base theory, plus kernel-checked chains
+  the statement does not imply (R1 through an upper bound U, since U → statement):
+    none derived (not evidence of an implication)
+  principles that do not imply the statement (R2 through a floor principle Z, since statement → Z):
+    WLEM: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); WLEM does not imply LEM: cited entry 3ba50e9771fc09fb (WLEM does not imply LEM, Hannes Diener 2020, see below)
+    LPO: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); LPO does not imply LEM: cited entry 28ad07e25058347c (LPO does not imply LEM, Hannes Diener 2020, see below)
+    WLPO: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); WLPO does not imply LEM: cited entry 28ad07e25058347c (LPO does not imply LEM, Hannes Diener 2020, see below); R1 with LPO → WLPO by LeanMindMap.wlpo_of_lpo
+    LLPO: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); LLPO does not imply LEM: cited entry 28ad07e25058347c (LPO does not imply LEM, Hannes Diener 2020, see below); R1 with LPO → LLPO by LeanMindMap.llpo_of_lpo
+    MP: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); MP does not imply LEM: cited entry 28ad07e25058347c (LPO does not imply LEM, Hannes Diener 2020, see below); R1 with LPO → MP by LeanMindMap.mp_of_lpo
+    MP_or: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); MP_or does not imply LEM: cited entry 28ad07e25058347c (LPO does not imply LEM, Hannes Diener 2020, see below); R1 with LPO → MP_or by LeanMindMap.llpo_of_lpo → LeanMindMap.mpOr_of_llpo
+  strictly below upper bounds []; strictly above floor principles [WLEM, LPO, WLPO, LLPO, MP, MP_or]
+  exact at LEM: LEM is an upper bound and in the floor, so LEM's separations are the statement's (listed above)
+  never used: a floor principle's own separations (the statement may be stronger than its floor)
+  Conditional separations (hold only if: Diener page 112 inference from Kohlenbach [80], not independently checked; derived ones carry the same conditions):
+    WLPO does not imply the statement: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); WLPO does not imply LEM: cited entry 388db93fe31f7299 (WLPO does not imply MP, Hannes Diener 2020, see below); R2 with LEM → MP by LeanMindMap.mp_of_lem
+    LLPO does not imply the statement: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); LLPO does not imply LEM: cited entry 388db93fe31f7299 (WLPO does not imply MP, Hannes Diener 2020, see below); R1 with WLPO → LLPO by LeanMindMap.llpo_of_wlpo; R2 with LEM → MP by LeanMindMap.mp_of_lem
+    MP_or does not imply the statement: R2 with statement → LEM by AxiomFreeLean.Principles.ltOrEqOfLe_iff.mp (for the statement specialized at [u_1 := 0]); MP_or does not imply LEM: cited entry 388db93fe31f7299 (WLPO does not imply MP, Hannes Diener 2020, see below); R1 with WLPO → MP_or by LeanMindMap.llpo_of_wlpo → LeanMindMap.mpOr_of_llpo; R2 with LEM → MP by LeanMindMap.mp_of_lem
+  cited entries used:
+    28ad07e25058347c: LPO does not imply LEM; base: BISH, read informally as in Diener section 7.1; the witness is a topological model of intuitionistic logic over a classical metatheory (section 7.2); Hannes Diener, Constructive Reverse Mathematics (2020), arXiv:1804.05495v3, version 1.3 (April 2020); originally a Habilitationsschrift, University of Siegen, 2018; located: Corollary 7.2.8, page 107 (the Sierpinski space Σ does not validate LEM but validates LPO_R), with page 106 (LPO_R implies sequential LPO); overview table in section 7.2.6, page 111, row Σ: LPO ✓, LEM ✗.
+    388db93fe31f7299: WLPO does not imply MP; base: BISH, read informally as in Diener section 7.1; Hannes Diener, Constructive Reverse Mathematics (2020), arXiv:1804.05495v3, version 1.3 (April 2020); originally a Habilitationsschrift, University of Siegen, 2018; located: Section 7.3, page 112: proof interpretations were 'used to show that WMP is not derivable [80], which implies that WLPO does not imply MP.' CONDITIONS (holds only if): Diener page 112 inference from Kohlenbach [80], not independently checked NOTES: Diener's inference from 'WMP is not derivable' to 'WLPO does not imply MP' is one line and is not justified on the page; it holds if the system of [80] validates WLPO (MP is equivalent to MP∨ plus WMP, page 110). That has not been checked against [80]. An independent sequential witness exists in X_U (not on the page): the same sequence a refutes sequential MP at ω, while X_U validates WLEM and hence sequential WLPO.
+    3ba50e9771fc09fb: WLEM does not imply LEM; base: intuitionistic propositional logic (topological semantics); Hannes Diener, Constructive Reverse Mathematics (2020), arXiv:1804.05495v3, version 1.3 (April 2020); originally a Habilitationsschrift, University of Siegen, 2018; located: Section 7.2.1, page 102: 'the Sierpinski one validates WLEM but not LEM. Hence [the Sierpinski space] shows that WLEM does not imply LEM.'
+base axioms:[propext, Quot.sound]; no matched edge was outside the base
+visited: 92 statements forward, 12 backward
+carrier (axioms of the statement's own type, not of any proof):
+  within the base: []
+summary: floor [LEM, WLEM, LPO, WLPO, LLPO, MP, MP_or]; upper bounds [LEM, AC_Bool]; exact [LEM]; carrier within the base
+
+The same statement without AxiomFreeLean/Principles.lean
+--------------------------------------------------------
+mind map price of ∀ {α : Type u_1} [inst : PartialOrder α] {a b : α}, a ≤ b → a < b ∨ a = b
+proof axioms (the named proof, then outright proofs located):
+  lt_or_eq_of_le: [propext, Classical.choice, Quot.sound]
+floor (principles the statement implies):
+  search null (no path located in 260 edges; depth ≤ 6, ≤ 200 statements)
+upper bounds (principles that imply the statement):
+  search null (no path located in 260 edges; depth ≤ 6, ≤ 200 statements)
+exact:
+  search null (no path located in 260 edges; depth ≤ 6, ≤ 200 statements)
+conditional floor (with side hypotheses):
+  search null (no path located in 260 edges; depth ≤ 6, ≤ 200 statements)
+conditional upper bounds (with side hypotheses):
+  search null (no path located in 260 edges; depth ≤ 6, ≤ 200 statements)
+separations (CITED, not kernel-checked):
+  11 cited entries (3 conditional) in separations; 31 unconditional non-implications between principles after closing under R1 (X → Y proved, X does not imply Z: Y does not imply Z) and R2 (X does not imply Z, W → Z proved: X does not imply W). Each conclusion rests on ONE cited entry, over that entry's base theory, plus kernel-checked chains
+  the statement does not imply (R1 through an upper bound U, since U → statement):
+    none derived (not evidence of an implication)
+  principles that do not imply the statement (R2 through a floor principle Z, since statement → Z):
+    none derived (not evidence of an implication)
+  strictly below upper bounds []; strictly above floor principles []
+  never used: a floor principle's own separations (the statement may be stronger than its floor)
+  Conditional separations: 19 between principles from 3 conditional entries; none reaches the statement
+base axioms:[propext, Quot.sound]; no matched edge was outside the base
+visited: 1 statements forward, 1 backward
+carrier (axioms of the statement's own type, not of any proof):
+  within the base: []
+summary: floor none located; upper bounds none located; exact none located; carrier within the base

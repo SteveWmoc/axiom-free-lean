@@ -8,6 +8,7 @@ for audit in \
   Audit/RepresentativeProbe.lean \
   Audit/ZeroBenchmarks.lean \
   Audit/RepairLedger.lean \
+  Audit/ChoiceFrontier.lean \
   Audit/AxiomPaths.lean \
   Audit/AxiomCensus.lean
 do
