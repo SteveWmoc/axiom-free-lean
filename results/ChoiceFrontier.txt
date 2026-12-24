@@ -1,0 +1,26 @@
+Set.forall_mem_image2: class 7, choice enters through [_private.Mathlib.Data.Set.NAry.0.Set.forall_mem_image2._proof_1_1]
+  AxiomFreeLean.Repairs.zero_set_forall_mem_image2: identical statement, class 0
+Set.image2_subset_iff: class 7, choice enters through [Set.forall_mem_image2]
+  AxiomFreeLean.Repairs.zero_set_image2_subset_iff: identical statement, class 0
+Set.image_mono: class 7, choice enters through [_private.Mathlib.Data.Set.Image.0.Set.image_mono._proof_1_1]
+  AxiomFreeLean.Repairs.zero_set_image_mono: identical statement, class 0
+Function.Injective.mem_set_image: class 7, choice enters through [_private.Mathlib.Data.Set.Image.0.Function.Injective.mem_set_image._proof_1_3]
+  AxiomFreeLean.Repairs.zero_injective_mem_set_image: identical statement, class 0
+Int.natCast_eq_zero: class 7, choice enters through [_private.Init.Data.Int.DivMod.Lemmas.0.Int.natCast_eq_zero._proof_1_1]
+  AxiomFreeLean.Repairs.zero_int_natCast_eq_zero: identical statement, class 0
+Int.natCast_dvd_natCast: class 7, choice enters through [Int.natCast_eq_zero._simp_1]
+  AxiomFreeLean.Repairs.zero_int_natCast_dvd_natCast: identical statement, class 0
+List.eq_nil_iff_forall_not_mem: class 7, choice enters through [Classical.not_forall._simp_1, Classical.not_not._simp_1]
+  AxiomFreeLean.Repairs.zero_list_eq_nil_iff_forall_not_mem: identical statement, class 0
+monotone_nat_of_le_succ: class 7, choice enters through [Nat.rel_of_forall_rel_succ_of_le]
+  AxiomFreeLean.Repairs.zero_monotone_nat_of_le_succ: identical statement, class 0
+'AxiomFreeLean.Principles.ltOrEqOfLe_iff' depends on axioms: [propext]
+'AxiomFreeLean.Principles.eqOrNe_iff' depends on axioms: [propext]
+'AxiomFreeLean.Principles.byContra_iff' does not depend on any axioms
+'AxiomFreeLean.Principles.notForall_iff' does not depend on any axioms
+'AxiomFreeLean.Principles.orIffNotImpLeft_iff' does not depend on any axioms
+'AxiomFreeLean.Principles.notIffNot_iff' does not depend on any axioms
+'AxiomFreeLean.Principles.emptyOrNonempty_iff' depends on axioms: [propext, Quot.sound]
+'AxiomFreeLean.Principles.andForallNe_iff' depends on axioms: [propext]
+'AxiomFreeLean.Principles.trich_iff' depends on axioms: [propext]
+'AxiomFreeLean.Principles.notAndOr_iff' does not depend on any axioms
